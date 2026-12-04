@@ -1,0 +1,24 @@
+#nexus
+begin sets;
+  charset locus_11_aligned.fasta = alignments/locus_11_aligned.fasta: ;
+  charset locus_12_aligned.fasta = alignments/locus_12_aligned.fasta: ;
+  charset locus_13_aligned.fasta = alignments/locus_13_aligned.fasta: ;
+  charset locus_14_aligned.fasta = alignments/locus_14_aligned.fasta: ;
+  charset locus_15_aligned.fasta = alignments/locus_15_aligned.fasta: ;
+  charset locus_16_aligned.fasta = alignments/locus_16_aligned.fasta: ;
+  charset locus_17_aligned.fasta = alignments/locus_17_aligned.fasta: ;
+  charset locus_18_aligned.fasta = alignments/locus_18_aligned.fasta: ;
+  charset locus_19_aligned.fasta = alignments/locus_19_aligned.fasta: ;
+  charset locus_20_aligned.fasta = alignments/locus_20_aligned.fasta: ;
+  charpartition mymodels =
+    TVMe{2.10261,4.80362,0.776691,1.19053}+FQ+G4{0.522212}: locus_11_aligned.fasta{1.3267},
+    TIM3e{1.9753,7.89315,13.1775}+FQ+I{0.385039}+G4{0.618344}: locus_12_aligned.fasta{0.939022},
+    GTR{1.03592,4.40095,1.21007,0.38028,7.3386}+F{0.257729,0.255159,0.329108,0.158004}+G4{0.281639}: locus_13_aligned.fasta{1.16115},
+    HKY{6.71591}+F{0.320662,0.205368,0.19777,0.2762}+G4{0.292521}: locus_14_aligned.fasta{0.653177},
+    TIM3{1.61561,5.86684,7.54227}+F{0.328594,0.20082,0.217395,0.253191}+G4{0.602066}: locus_15_aligned.fasta{0.809975},
+    TIM3{1.2739,4.72872,5.5801}+F{0.353157,0.185081,0.220458,0.241304}+G4{0.812764}: locus_16_aligned.fasta{1.09319},
+    TIM{5.27902,0.6889,10.2381}+F{0.253122,0.272968,0.250714,0.223197}+R3{0.73931,0.0872774,0.240863,2.69912,0.0198272,14.3922}: locus_17_aligned.fasta{0.86052},
+    TIM2{1.40827,5.01927,16.7327}+F{0.218953,0.300868,0.308782,0.171397}+R3{0.661102,0.0310304,0.280996,1.59535,0.0579013,9.17418}: locus_18_aligned.fasta{1.65732},
+    GTR{1.53462,7.58575,0.208617,2.42079,14.198}+F{0.261597,0.265924,0.276669,0.195811}+R4{0.5862,0.00509038,0.267587,0.584911,0.132368,2.94409,0.0138455,32.5592}: locus_19_aligned.fasta{1.9811},
+    TPM3{1.64766,5.38466}+F{0.333656,0.172733,0.204648,0.288963}+G4{0.574937}: locus_20_aligned.fasta{1.11433};
+end;

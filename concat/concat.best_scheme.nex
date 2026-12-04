@@ -1,0 +1,24 @@
+#nexus
+begin sets;
+  charset locus_11_aligned.fasta = alignments/locus_11_aligned.fasta: ;
+  charset locus_12_aligned.fasta = alignments/locus_12_aligned.fasta: ;
+  charset locus_13_aligned.fasta = alignments/locus_13_aligned.fasta: ;
+  charset locus_14_aligned.fasta = alignments/locus_14_aligned.fasta: ;
+  charset locus_15_aligned.fasta = alignments/locus_15_aligned.fasta: ;
+  charset locus_16_aligned.fasta = alignments/locus_16_aligned.fasta: ;
+  charset locus_17_aligned.fasta = alignments/locus_17_aligned.fasta: ;
+  charset locus_18_aligned.fasta = alignments/locus_18_aligned.fasta: ;
+  charset locus_19_aligned.fasta = alignments/locus_19_aligned.fasta: ;
+  charset locus_20_aligned.fasta = alignments/locus_20_aligned.fasta: ;
+  charpartition mymodels =
+    TVMe+G4: locus_11_aligned.fasta,
+    TIM3e+I+G4: locus_12_aligned.fasta,
+    GTR+F+G4: locus_13_aligned.fasta,
+    HKY+F+G4: locus_14_aligned.fasta,
+    TIM3+F+G4: locus_15_aligned.fasta,
+    TIM3+F+G4: locus_16_aligned.fasta,
+    TIM+F+R3: locus_17_aligned.fasta,
+    TIM2+F+R3: locus_18_aligned.fasta,
+    GTR+F+R4: locus_19_aligned.fasta,
+    TPM3+F+G4: locus_20_aligned.fasta;
+end;
