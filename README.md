@@ -202,16 +202,16 @@ An RF distance of 0 means the topologies are identical. Each differing clade add
 
 ## 9. Discussion
 
-*(Fill in with your results.)*
+Comparison of the Concatenation and ASTRAL Species Trees
+The concatenation and ASTRAL species trees showed a high degree of agreement, with most evolutionary relationships remaining consistent between the two methods. Both trees placed the platypus (Ornithorhynchus anatinus) as the outgroup, followed by the opossum (Monodelphis domestica). Both methods also recovered similar relationships among the remaining mammals. For example, the bat (Myotis brandtii) and dolphin (Tursiops truncatus) were grouped together, while the mouse (Mus musculus) and tree shrew (Tupaia belangeri) formed another group, with the orangutan (Pongo abelii) branching alongside them.
 
-- **Do the trees agree?** Report the RF distance and name any nodes that differ.
-- **If they differ, possible causes:**
-  - **Incomplete lineage sorting (ILS):** On short internal branches, gene trees can disagree with the species tree. Concatenation ignores this, but ASTRAL models it.
-  - **Gene tree estimation error:** Short or slowly evolving loci give poorly resolved gene trees (low bootstrap support), and ASTRAL inherits those errors.
-  - **Limited phylogenetic signal:** Ten loci may not be enough to resolve rapid radiations.
-  - **Model choice:** Partition models that don't fit well can bias the concatenation tree.
-- **If they agree:** The internal branches may be long enough that ILS is minimal, or the loci carry strong, consistent signal. Note where support is lower, though; agreement on a poorly supported node is weak evidence.
+The primary difference between the trees involved the branching order of the African elephant (Loxodonta africana) and the nine-banded armadillo (Dasypus novemcinctus). In the concatenation tree, the elephant branched before the armadillo, whereas in the ASTRAL tree, the armadillo branched before the elephant. The Robinson–Foulds distance between the rooted trees was 2, indicating one conflicting internal split. The normalized RF distance was 0.125, or 12.5%, demonstrating that the two trees were largely consistent.
 
+Several factors could explain this disagreement. Incomplete lineage sorting may contribute to differences because individual genes can retain different evolutionary histories from the species tree. Gene-tree estimation error and limited phylogenetic signal may also affect the results, particularly when individual loci do not contain enough informative mutations to confidently resolve evolutionary relationships. Additionally, the two methods use different approaches: concatenation combines sequence data from all ten loci into one analysis, whereas ASTRAL estimates a species tree using the individual gene trees.
+
+The support values also indicate uncertainty surrounding the conflicting relationship. The concatenation tree reports a support value of 49 for the relevant branch, while ASTRAL reports 0.92 for its corresponding grouping. Because these values are calculated differently, they should not be directly compared. However, they highlight the importance of interpreting the conflicting relationship cautiously.
+
+Overall, the two methods produced largely consistent evolutionary relationships, with only one major topological disagreement. This suggests that the ten loci provide a relatively consistent phylogenetic signal, although the difference involving the elephant and armadillo demonstrates that some evolutionary relationships remain uncertain.
 ---
 
 ## Repository structure
