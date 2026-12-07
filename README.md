@@ -1,2 +1,227 @@
 # Mammalian-Phylogeny-Concatenation-vs.-Multispecies-Coalescent-Analysis-of-Ten-Loci
 Phylogenomic analysis of 10 mammals using 10 orthologous loci from OrthoMaM. Identified genes with BLAST, aligned sequences with MAFFT, and inferred maximum likelihood gene and concatenated trees in IQ-TREE. Estimated a coalescent species tree with ASTRAL and compared tree topologies using Robinson–Foulds distance to assess gene tree discordance.
+# Mammalian Phylogeny: Concatenation vs. Multispecies Coalescent Analysis of Ten Loci
+
+This tutorial infers the evolutionary relationships of ten mammal species from ten OrthoMaM loci. It builds the tree two ways, by **concatenation (partitioned maximum likelihood)** and under the **multispecies coalescent (ASTRAL)**, then compares the results.
+
+All the code is inline. Run each block in order from the top of the repository.
+
+---
+
+## 0. Set up the software
+
+| Tool | Used for | Why this tool |
+|---|---|---|
+| BLAST+ (`blastn`) | Identifying loci | Standard tool for nucleotide similarity searches against NCBI |
+| MAFFT | Multiple sequence alignment | Fast and accurate; `--auto` picks a suitable strategy for the data size |
+| IQ-TREE 2 | Gene trees and concatenation tree | Built-in ModelFinder, ultrafast bootstrap, and partitioned analysis |
+| ASTRAL (ASTER) | Species tree | Statistically consistent under the multispecies coalescent; fast |
+| R (`ape`, `phangorn`) | Plotting, rooting, RF distance | Widely used, scriptable phylogenetics packages |
+
+```bash
+conda create -n phylo -c bioconda -c conda-forge mafft iqtree aster blast r-base r-ape r-phangorn -y
+conda activate phylo
+```
+
+> BLAST was run on Fordham's erdos server, where BLAST+ is already installed.
+
+---
+
+## 1. Download the data
+
+```bash
+git clone https://github.com/lorienlee/Mammalian-Phylogeny-Concatenation-vs.-Multispecies-Coalescent-Analysis-of-Ten-Loci.git
+cd Mammalian-Phylogeny-Concatenation-vs.-Multispecies-Coalescent-Analysis-of-Ten-Loci
+ls data/
+```
+
+**Files:** There are ten unaligned FASTA files (`.fasta`), one per locus. Each holds one nucleotide sequence for each of the ten species. In FASTA format, each record is a header line starting with `>` followed by the species name, then the sequence on the following line(s).
+
+```bash
+# Check the number of sequences in each file (should be 10)
+for f in data/*.fasta; do echo "$f: $(grep -c '>' $f) sequences"; done
+```
+
+---
+
+## 2. Identify the loci with BLAST
+
+BLAST one sequence from each locus (the first one) against the NCBI nucleotide database.
+
+```bash
+mkdir -p blast
+for f in data/*.fasta; do
+  locus=$(basename "$f" .fasta)
+  awk '/^>/{n++} n==1' "$f" > blast/${locus}_query.fasta
+  blastn -query blast/${locus}_query.fasta -db nt -remote \
+         -max_target_seqs 5 -evalue 1e-20 \
+         -outfmt "6 qseqid pident length evalue bitscore stitle" \
+         > blast/${locus}_blast.tsv
+  echo "== $locus"; head -n 3 blast/${locus}_blast.tsv
+done
+```
+
+Use the top hits' titles (`stitle`) to name each gene, and look up its function (for example, on NCBI Gene or UniProt).
+
+---
+
+## 3. Align the sequences with MAFFT
+
+```bash
+mkdir -p alignments
+for f in data/*.fasta; do
+  locus=$(basename "$f" .fasta)
+  mafft --auto --quiet "$f" > alignments/${locus}.fasta
+done
+
+# Alignment length (number of sites) for each locus
+for f in alignments/*.fasta; do
+  len=$(awk '/^>/{if(seq)exit; next}{seq=seq $0} END{print length(seq)}' "$f")
+  echo -e "$(basename $f .fasta)\t$len"
+done | tee alignment_lengths.tsv
+```
+
+---
+
+## 4. Infer ML gene trees with IQ-TREE
+
+ModelFinder (`-m MFP`) selects the best-fitting substitution model, and `-B 1000` runs 1,000 ultrafast bootstrap replicates.
+
+```bash
+mkdir -p genetrees
+for f in alignments/*.fasta; do
+  locus=$(basename "$f" .fasta)
+  iqtree2 -s "$f" -m MFP -B 1000 -T AUTO --prefix genetrees/${locus} --quiet
+done
+
+# Best-fit model and log-likelihood for each locus
+for f in genetrees/*.iqtree; do
+  locus=$(basename "$f" .iqtree)
+  model=$(grep "Best-fit model according to BIC" "$f" | awk '{print $NF}')
+  lnl=$(grep "Log-likelihood of the tree" "$f" | awk '{print $5}')
+  echo -e "$locus\t$model\t$lnl"
+done | tee genetree_summary.tsv
+```
+
+### Locus table
+
+| Locus | Gene | Function | Alignment length (sites) | Best-fit model | Log-likelihood |
+|---|---|---|---|---|---|
+| locus1 | | | | | |
+| locus2 | | | | | |
+| locus3 | | | | | |
+| locus4 | | | | | |
+| locus5 | | | | | |
+| locus6 | | | | | |
+| locus7 | | | | | |
+| locus8 | | | | | |
+| locus9 | | | | | |
+| locus10 | | | | | |
+
+---
+
+## 5. Infer the concatenation ML tree
+
+Passing the alignment folder to `-p` runs a partitioned analysis with one partition per locus. ModelFinder selects a separate model for each partition.
+
+```bash
+mkdir -p concat
+iqtree2 -p alignments/ -m MFP -B 1000 -T AUTO --prefix concat/concat --quiet
+
+# Compare the concatenation log-likelihood with the sum of the gene-tree log-likelihoods
+concat_lnl=$(grep "Log-likelihood of the tree" concat/concat.iqtree | awk '{print $5}')
+sum_lnl=$(awk '{s+=$3} END{printf "%.4f", s}' genetree_summary.tsv)
+echo "Concatenation tree lnL:     $concat_lnl"
+echo "Sum of 10 gene-tree lnL:    $sum_lnl"
+```
+
+**Expected:** The two values should be similar, but the sum should be slightly higher (less negative). That's because the concatenation analysis forces all ten loci to share one topology, while each gene tree is free to fit its own locus.
+
+---
+
+## 6. Infer the species tree with ASTRAL
+
+```bash
+mkdir -p astral
+cat genetrees/*.treefile > astral/genetrees.tre
+astral -i astral/genetrees.tre -o astral/astral.tre
+cat astral/astral.tre
+```
+
+ASTRAL support values are **local posterior probabilities** (0–1), not bootstrap percentages. Branch lengths are in coalescent units, and ASTRAL doesn't estimate terminal branch lengths.
+
+---
+
+## 7. Plot the rooted trees
+
+Root both trees with the platypus (*Ornithorhynchus anatinus*) as the outgroup. Check that the outgroup name below matches the label in your files exactly.
+
+```bash
+cat > plot_trees.R << 'EOF'
+library(ape)
+outgroup <- "Ornithorhynchus_anatinus"
+
+concat <- root(read.tree("concat/concat.treefile"), outgroup = outgroup, resolve.root = TRUE)
+astral <- root(read.tree("astral/astral.tre"),      outgroup = outgroup, resolve.root = TRUE)
+
+pdf("trees.pdf", width = 12, height = 6)
+par(mfrow = c(1, 2))
+plot(ladderize(concat), main = "Concatenation ML (UFBoot)", cex = 0.8)
+nodelabels(concat$node.label, frame = "none", adj = c(1.2, -0.4), cex = 0.7)
+plot(ladderize(astral), main = "ASTRAL species tree (local PP)", cex = 0.8, use.edge.length = FALSE)
+nodelabels(astral$node.label, frame = "none", adj = c(1.2, -0.4), cex = 0.7)
+dev.off()
+EOF
+Rscript plot_trees.R
+```
+
+The figure is saved as `trees.pdf`.
+
+---
+
+## 8. Compare the trees
+
+```bash
+cat > compare_trees.R << 'EOF'
+library(ape); library(phangorn)
+outgroup <- "Ornithorhynchus_anatinus"
+concat <- root(read.tree("concat/concat.treefile"), outgroup = outgroup, resolve.root = TRUE)
+astral <- root(read.tree("astral/astral.tre"),      outgroup = outgroup, resolve.root = TRUE)
+
+cat("Robinson-Foulds distance:", RF.dist(concat, astral), "\n")
+cat("Normalized RF distance:  ", RF.dist(concat, astral, normalize = TRUE), "\n")
+cat("Same topology?           ", all.equal.phylo(concat, astral, use.edge.length = FALSE), "\n\n")
+print(comparePhylo(concat, astral, plot = FALSE))   # lists clades unique to each tree
+EOF
+Rscript compare_trees.R
+```
+
+An RF distance of 0 means the topologies are identical. Each differing clade adds 2 to the RF distance.
+
+---
+
+## 9. Discussion
+
+*(Fill in with your results.)*
+
+- **Do the trees agree?** Report the RF distance and name any nodes that differ.
+- **If they differ, possible causes:**
+  - **Incomplete lineage sorting (ILS):** On short internal branches, gene trees can disagree with the species tree. Concatenation ignores this, but ASTRAL models it.
+  - **Gene tree estimation error:** Short or slowly evolving loci give poorly resolved gene trees (low bootstrap support), and ASTRAL inherits those errors.
+  - **Limited phylogenetic signal:** Ten loci may not be enough to resolve rapid radiations.
+  - **Model choice:** Partition models that don't fit well can bias the concatenation tree.
+- **If they agree:** The internal branches may be long enough that ILS is minimal, or the loci carry strong, consistent signal. Note where support is lower, though; agreement on a poorly supported node is weak evidence.
+
+---
+
+## Repository structure
+
+```
+data/           raw unaligned FASTA files (one per locus)
+blast/          BLAST queries and results
+alignments/     MAFFT alignments
+genetrees/      IQ-TREE gene trees and logs
+concat/         partitioned concatenation analysis
+astral/         ASTRAL input gene trees and species tree
+trees.pdf       rooted tree figure
+```
