@@ -1,8 +1,8 @@
 # Mammalian-Phylogeny-Concatenation-vs.-Multispecies-Coalescent-Analysis-of-Ten-Loci
-Phylogenomic analysis of 10 mammals using 10 orthologous loci from OrthoMaM. Identified genes with BLAST, aligned sequences with MAFFT, and inferred maximum likelihood gene and concatenated trees in IQ-TREE. Estimated a coalescent species tree with ASTRAL and compared tree topologies using Robinson–Foulds distance to assess gene tree discordance.
-# Mammalian Phylogeny: Concatenation vs. Multispecies Coalescent Analysis of Ten Loci
+The purpose of this research is to study the evolutionary relationships of 10 mammalian taxa using 10 orthologous loci from OrthoMAM. Genes were identified using BLAST, sequences aligned using MAFFT, and the maximum-likelihood gene and concatenation trees were gathered using IQ-TREE. This study examines how different methods of phylogenetic inference, concatenation and ASTRAL, can influence evolutionary relationships. 
 
-This tutorial infers the evolutionary relationships of ten mammal species from ten OrthoMaM loci. It builds the tree two ways, by **concatenation (partitioned maximum likelihood)** and under the **multispecies coalescent (ASTRAL)**, then compares the results.
+Concatenation was selected to combine sequence data from 10 loci to create a phylogenetic tree. With our partitioned alignments, the loci were able to be modeled as different partitions, so each locus could have its own model. ASTRAL was used because it can estimate a species tree from individual gene trees, taking into account gene-tree discordance connected with incomplete lineage sorting. Next, the ASTRAL species tree was compared with the Concatenation tree using the Robinson-Foulds distance to understand the differences in evolutionary relationships. Other methods such as SVDquartets and StarBEAST 2 could have been used to estimate a species tree but were not used. 
+
 
 All the code is inline. Run each block in order from the top of the repository.
 
