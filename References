@@ -1,1 +1,26 @@
-https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/
+
+###Sequence Analysis
+Camacho, C., et al. (2009). BLAST+: Architecture and applications. BMC Bioinformatics, 10, 421.
+https://doi.org/10.1186/1471-2105-10-421
+
+Katoh, K., & Standley, D. M. (2013). MAFFT multiple sequence alignment software version 7:
+Improvements in performance and usability. Molecular Biology and Evolution, 30(4), 772–780.
+https://doi.org/10.1093/molbev/mst010
+
+### Phylogenetic Analysis
+
+Minh, B. Q., et al. (2020). IQ-TREE 2: New models and efficient methods for phylogenetic 
+inference in the genomic era. Molecular Biology and Evolution, 37(5), 1530–1534. 
+https://doi.org/10.1093/molbev/msaa015
+
+Zhang, C., et al. (2018). ASTRAL-III: Polynomial time species tree reconstruction from partially
+resolved gene trees. BMC Bioinformatics, 19, 153. https://doi.org/10.1186/s12859-018-2129-y
+
+Hoang, D. T., et al. (2018). UFBoot2: Improving the ultrafast bootstrap approximation.
+Molecular Biology and Evolution, 35(2), 518–522. https://doi.org/10.1093/molbev/msx281
+
+### Tree Comparison
+
+Robinson, D. F., & Foulds, L. R. (1981). Comparison of phylogenetic trees. Mathematical 
+Biosciences, 53(1–2), 131–147. https://doi.org/10.1016/0025-5564(81)90043-2
+
