@@ -3,6 +3,9 @@ The purpose of this research is to study the evolutionary relationships of 10 ma
 
 Concatenation was selected to combine sequence data from 10 loci to create a phylogenetic tree. With our partitioned alignments, the loci were able to be modeled as different partitions, so each locus could have its own model. ASTRAL was used because it can estimate a species tree from individual gene trees, taking into account gene-tree discordance connected with incomplete lineage sorting. Next, the ASTRAL species tree was compared with the Concatenation tree using the Robinson-Foulds distance to understand the differences in evolutionary relationships. Other methods such as SVDquartets and StarBEAST 2 could have been used to estimate a species tree but were not used. 
 
+Research Question:
+How do concatenation-based and multispecies coalescent-based methods compare in reconstructing the evolutionary relationships among ten mammalian species using ten orthologous genetic loci?
+
 
 All the code is inline. Run each block in order from the top of the repository.
 
