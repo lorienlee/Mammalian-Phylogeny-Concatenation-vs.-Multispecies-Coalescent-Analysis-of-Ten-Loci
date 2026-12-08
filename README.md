@@ -1,0 +1,1 @@
+Phylogenomic analysis of 10 mammals using 10 orthologous loci from OrthoMaM. Identified genes with BLAST, aligned sequences with MAFFT, and inferred maximum likelihood gene and concatenated trees in IQ-TREE. Estimated a coalescent species tree with ASTRAL and compared tree topologies using Robinson–Foulds distance to assess gene tree discordance.
